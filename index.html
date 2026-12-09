@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수윤이의 영어 단어 암기장 &amp; 퀴즈</title>
+  <title>수윤이의 영어 단어 암기장 & 퀴즈</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -456,6 +456,13 @@
       z-index: 2;
     }
 
+    .audio-status-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
     .btn {
       font-family: inherit;
       border: none;
@@ -851,7 +858,6 @@
       </div>
     </section>
 
-    <!-- 0. Main Unit Menu Panel -->
     <section id="panel-units" class="panel active" aria-label="단원 선택 메인 메뉴">
       <div class="unit-menu-header">
         <div class="unit-menu-title">공부할 단원을 선택해 보세요</div>
@@ -860,7 +866,6 @@
       <div class="unit-grid" id="unitGrid"></div>
     </section>
 
-    <!-- 1. Flashcard Panel -->
     <main id="panel-flashcard" class="panel">
       <div class="flashcard-meta-top">
         <span id="fcCounter">0 / 0</span>
@@ -883,6 +888,7 @@
             <div class="audio-row" id="fcFrontAudioRow">
               <button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakFront">🔊 발음 듣기</button>
             </div>
+            <div class="audio-status-note" id="fcAudioNote" aria-live="polite"></div>
 
             <div class="back-details" id="fcBackDetails" style="display:none;">
               <div style="text-align:center;">
@@ -912,7 +918,6 @@
       </div>
     </main>
 
-    <!-- 2. Quiz Panel (Short Answer) -->
     <section id="panel-quiz" class="panel" aria-label="주관식 퀴즈">
       <div class="quiz-card" id="quizCardContainer">
         <div class="quiz-top">
@@ -954,7 +959,6 @@
       </div>
     </section>
 
-    <!-- 3. Word List Panel -->
     <section id="panel-wordlist" class="panel" aria-label="전체 단어장">
       <div class="list-toolbar">
         <input
@@ -990,7 +994,6 @@
 
   <script>
     const VOCAB_DATA = [
-      // Unit 9 Vehicles (1~30)
       { id: "u09-01", unit: "Unit 9 Vehicles", no: 1, word: "affordable", pos: "adj.", meaning: "감당할 수 있는, (가격이) 알맞은", extraMeanings: ["감당할 수 있는", "알맞은", "합리적인"], synonym: "reasonable", antonym: "", example: "Tim wants to find an affordable package tour because he wants to travel cheaply." },
       { id: "u09-02", unit: "Unit 9 Vehicles", no: 2, word: "assembly line", pos: "n.", meaning: "생산[조립] 라인", extraMeanings: ["생산 라인", "조립 라인"], synonym: "", antonym: "", example: "The assembly line of the 21st century will see an increase in robot workers." },
       { id: "u09-03", unit: "Unit 9 Vehicles", no: 3, word: "attach", pos: "v.", meaning: "붙이다, 첨부하다", extraMeanings: ["붙이다", "첨부하다"], synonym: "stick", antonym: "", example: "I will attach the notice of my book club's first meeting to the bulletin board." },
@@ -1022,7 +1025,6 @@
       { id: "u09-29", unit: "Unit 9 Vehicles", no: 29, word: "adventurous", pos: "adj.", meaning: "모험심이 강한, 모험을 즐기는", extraMeanings: ["모험심이 강한", "모험을 즐기는"], synonym: "", antonym: "", example: "A pepper plant is easy to take care of and, furthermore, looks nice in any garden." },
       { id: "u09-30", unit: "Unit 9 Vehicles", no: 30, word: "incredible", pos: "adj.", meaning: "믿을 수 없는, 놀라운", extraMeanings: ["믿을 수 없는", "놀라운"], synonym: "", antonym: "", example: "The adventurous tourists wanted to try all of the local food, even live squid." },
 
-      // Unit 10 Beyond Obstacles
       { id: "u10-01", unit: "Unit 10 Beyond Obstacles", no: 1, word: "accommodate", pos: "v.", meaning: "맞추다", extraMeanings: ["수용하다", "편의를 제공하다"], synonym: "", antonym: "", example: "The hotel was able to accommodate the singer's demands." },
       { id: "u10-02", unit: "Unit 10 Beyond Obstacles", no: 2, word: "accomplishment", pos: "n.", meaning: "업적, 성취", extraMeanings: ["성취감"], synonym: "achievement", antonym: "", example: "After studying for many months, John was proud of his accomplishment." },
       { id: "u10-03", unit: "Unit 10 Beyond Obstacles", no: 3, word: "bully", pos: "v.", meaning: "괴롭히다, 왕따시키다", extraMeanings: ["약자를 괴롭히다"], synonym: "pick on", antonym: "", example: "People who bully those who are weaker and smaller should be punished." },
@@ -1054,7 +1056,6 @@
       { id: "u10-29", unit: "Unit 10 Beyond Obstacles", no: 29, word: "stop ~ from-", pos: "phr.", meaning: "~가 ~하지 못하게 하다", extraMeanings: ["막다", "방해하다"], synonym: "", antonym: "", example: "Shopkeepers put CCTV cameras up around their stores to stop people from stealing." },
       { id: "u10-30", unit: "Unit 10 Beyond Obstacles", no: 30, word: "(be) in charge of", pos: "phr.", meaning: "~을 맡은, ~을 담당하는", extraMeanings: ["책임지고 있는", "담당하는"], synonym: "", antonym: "", example: "A mayor is the man or woman who is in charge of a city government." },
 
-      // Unit 11 Music
       { id: "u11-01", unit: "Unit 11 Music", no: 1, word: "accompaniment", pos: "n.", meaning: "(음악의) 반주", extraMeanings: ["반주"], synonym: "", antonym: "", example: "When Sam sang at the wedding, his accompaniment was simply a piano." },
       { id: "u11-02", unit: "Unit 11 Music", no: 2, word: "compose", pos: "v.", meaning: "작곡하다, (연설, 편지, 시를) 쓰다", extraMeanings: ["작곡하다", "구성하다", "쓰다"], synonym: "", antonym: "", example: "Mozart started to compose his own music when he was just five years old." },
       { id: "u11-03", unit: "Unit 11 Music", no: 3, word: "disturbed", pos: "adj.", meaning: "정신적 장애가 있는, 매우 불안한", extraMeanings: ["불안정한", "혼란스러운"], synonym: "unstable", antonym: "", example: "Dr. Howser is very good at treating the psychologically disturbed patients." },
@@ -1086,7 +1087,6 @@
       { id: "u11-29", unit: "Unit 11 Music", no: 29, word: "calming", pos: "adj.", meaning: "진정하는, 진정시키는", extraMeanings: ["차분하게 하는"], synonym: "", antonym: "", example: "Charlie's grandmother likes knitting because she thinks it is peaceful and calming." },
       { id: "u11-30", unit: "Unit 11 Music", no: 30, word: "feel free to ~", pos: "phr.", meaning: "~을 마음대로 하다", extraMeanings: ["편하게 ~하다", "부담 없이 ~하다"], synonym: "", antonym: "", example: "When you enter the museum, feel free to look around and explore by yourself." },
 
-      // Unit 12 Environment
       { id: "u12-01", unit: "Unit 12 Environment", no: 1, word: "accumulate", pos: "v.", meaning: "축적되다, 모이다", extraMeanings: ["쌓이다", "모으다"], synonym: "gather", antonym: "", example: "Microplastics do not disappear but accumulate in the bodies of living things." },
       { id: "u12-02", unit: "Unit 12 Environment", no: 2, word: "airborne", pos: "adj.", meaning: "공기로 운반되는, 공기 중에 떠다니는", extraMeanings: ["공중의", "공기 중의"], synonym: "", antonym: "", example: "Airborne microplastics are so light that they can go anywhere." },
       { id: "u12-03", unit: "Unit 12 Environment", no: 3, word: "average", pos: "n.", meaning: "평균", extraMeanings: ["평균치"], synonym: "", antonym: "", example: "I found the average of the total grade, and I was disappointed." },
@@ -1131,759 +1131,4 @@
     let isFlipped = false;
 
     let quizDeck = [];
-    let quizIndex = 0;
-    let quizScore = 0;
-    let quizAnswered = false;
-
-    let activeUtterance = null;
-    let cachedVoices = [];
-
-    function loadProgress() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveProgress() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-      } catch (e) {}
-    }
-
-    function loadDirection() {
-      try {
-        const saved = localStorage.getItem(DIR_KEY);
-        return saved === "KO_EN" ? "KO_EN" : "EN_KO";
-      } catch (e) {
-        return "EN_KO";
-      }
-    }
-
-    function saveDirection(dir) {
-      try {
-        localStorage.setItem(DIR_KEY, dir);
-      } catch (e) {}
-    }
-
-    function refreshVoices() {
-      try {
-        if (typeof window !== "undefined" && "speechSynthesis" in window) {
-          const list = window.speechSynthesis.getVoices();
-          if (Array.isArray(list) && list.length > 0) {
-            cachedVoices = list;
-          }
-        }
-      } catch (e) {}
-    }
-
-    function pickEnglishVoice() {
-      const voices = cachedVoices.length > 0
-        ? cachedVoices
-        : (typeof window !== "undefined" && "speechSynthesis" in window && window.speechSynthesis.getVoices
-            ? window.speechSynthesis.getVoices()
-            : []);
-      if (!voices || voices.length === 0) return null;
-      return (
-        voices.find(v => v.lang === "en-US" && /natural|google|samantha|daniel|aria/i.test(v.name)) ||
-        voices.find(v => v.lang === "en-US") ||
-        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
-        null
-      );
-    }
-
-    function speakEnglish(text, rate = 0.92) {
-      if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      try {
-        const synth = window.speechSynthesis;
-        refreshVoices();
-        if (synth.paused) {
-          try { synth.resume(); } catch (e) {}
-        }
-
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = rate;
-        utter.pitch = 1.0;
-        utter.volume = 1.0;
-
-        const chosen = pickEnglishVoice();
-        if (chosen) utter.voice = chosen;
-
-        activeUtterance = utter;
-        utter.onend = () => {
-          if (activeUtterance === utter) activeUtterance = null;
-        };
-        utter.onerror = () => {
-          if (activeUtterance === utter) activeUtterance = null;
-        };
-
-        if (synth.speaking || synth.pending) {
-          try { synth.cancel(); } catch (e) {}
-        }
-        synth.speak(utter);
-      } catch (e) {}
-    }
-
-    function bindStopPropagation(el) {
-      if (!el) return;
-      ["touchstart", "pointerdown", "mousedown"].forEach(evtName => {
-        el.addEventListener(evtName, (e) => {
-          e.stopPropagation();
-        }, { passive: true });
-      });
-    }
-
-    function getStatus(id) {
-      return progress[id] || "NEW";
-    }
-
-    function setStatus(id, status) {
-      progress[id] = status;
-      saveProgress();
-      updateStats();
-      renderUnitMenu();
-    }
-
-    function updateStats() {
-      const total = VOCAB_DATA.length;
-      let done = 0;
-      let review = 0;
-      for (const item of VOCAB_DATA) {
-        const st = getStatus(item.id);
-        if (st === "DONE") done++;
-        else if (st === "REVIEW") review++;
-      }
-      document.getElementById("statTotal").textContent = total;
-      document.getElementById("statMastered").textContent = done;
-      document.getElementById("statReview").textContent = review;
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-tab").forEach(t => {
-        t.classList.toggle("active", t.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".panel").forEach(p => {
-        p.classList.remove("active");
-      });
-      const targetPanel = document.getElementById(`panel-${tabName}`);
-      if (targetPanel) targetPanel.classList.add("active");
-
-      if (tabName === "units") renderUnitMenu();
-      if (tabName === "flashcard") renderFlashcard();
-      if (tabName === "quiz") startQuiz();
-      if (tabName === "wordlist") renderWordList();
-    }
-
-    function selectUnitAndGo(unitValue, targetTab = "flashcard") {
-      currentUnit = unitValue;
-      const unitSelect = document.getElementById("unitSelect");
-      if (unitSelect) unitSelect.value = unitValue;
-      rebuildDeck(true);
-      renderWordList();
-      renderUnitMenu();
-      switchTab(targetTab);
-    }
-
-    function renderUnitMenu() {
-      const grid = document.getElementById("unitGrid");
-      if (!grid) return;
-
-      const units = Array.from(new Set(VOCAB_DATA.map(d => d.unit)));
-      const menuEntries = [
-        { key: "ALL", title: "전체 단원 통합 학습", desc: "모든 단원의 단어를 한꺼번에 복습합니다.", items: VOCAB_DATA },
-        ...units.map(u => ({
-          key: u,
-          title: u,
-          desc: `${u} 단어 묶음 학습`,
-          items: VOCAB_DATA.filter(d => d.unit === u)
-        }))
-      ];
-
-      grid.innerHTML = menuEntries.map(entry => {
-        const total = entry.items.length;
-        const done = entry.items.filter(d => getStatus(d.id) === "DONE").length;
-        const review = entry.items.filter(d => getStatus(d.id) === "REVIEW").length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        const isSelected = currentUnit === entry.key;
-
-        return `
-          <div class="unit-card ${isSelected ? "selected" : ""}">
-            <div>
-              <div class="unit-card-top">
-                <div>
-                  <div class="unit-card-name">${entry.title}</div>
-                  <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${entry.desc}</div>
-                </div>
-                <span class="unit-card-count">${total}단어</span>
-              </div>
-              <div class="unit-progress-bar" aria-hidden="true">
-                <div class="unit-progress-fill" style="width:${pct}%;"></div>
-              </div>
-              <div class="unit-card-stats" style="margin-top:8px;">
-                <span>암기 완료 ${done}개 (${pct}%)</span>
-                <span>복습 필요 ${review}개</span>
-              </div>
-            </div>
-            <div class="unit-card-actions">
-              <button type="button" class="btn btn-primary btn-sm unit-go-fc" data-unit="${encodeURIComponent(entry.key)}">🃏 플래시카드</button>
-              <button type="button" class="btn btn-soft btn-sm unit-go-quiz" data-unit="${encodeURIComponent(entry.key)}">✏️ 주관식 퀴즈</button>
-              <button type="button" class="btn btn-outline btn-sm unit-go-list" data-unit="${encodeURIComponent(entry.key)}">📖 단어 보기</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".unit-go-fc").forEach(btn => {
-        btn.addEventListener("click", () => selectUnitAndGo(decodeURIComponent(btn.dataset.unit), "flashcard"));
-      });
-      grid.querySelectorAll(".unit-go-quiz").forEach(btn => {
-        btn.addEventListener("click", () => selectUnitAndGo(decodeURIComponent(btn.dataset.unit), "quiz"));
-      });
-      grid.querySelectorAll(".unit-go-list").forEach(btn => {
-        btn.addEventListener("click", () => selectUnitAndGo(decodeURIComponent(btn.dataset.unit), "wordlist"));
-      });
-    }
-
-    function getFilteredWords() {
-      return VOCAB_DATA.filter(item => {
-        const unitOk = currentUnit === "ALL" || item.unit === currentUnit;
-        const st = getStatus(item.id);
-        const filterOk = currentFilter === "ALL" || st === currentFilter;
-        return unitOk && filterOk;
-      });
-    }
-
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function normalizeEnglish(str) {
-      return (str || "")
-        .toLowerCase()
-        .replace(/\(be\)|\(to\)|~/g, "")
-        .replace(/[^a-z0-9\s-]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function normalizeKoreanCore(str) {
-      return (str || "")
-        .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
-        .replace(/(하다|되다|시키다|이다|적인|스러운|로운|한|을|를|이|가|은|는|의|에|로|으로|부터|까지|도|만)$/g, "")
-        .replace(/[^가-힣a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function checkKoreanAnswer(userInput, item) {
-      const rawUser = (userInput || "").trim();
-      if (!rawUser) return false;
-
-      const userNorm = normalizeKoreanCore(rawUser);
-      const userCompact = userNorm.replace(/\s+/g, "");
-      if (!userCompact) return false;
-
-      const candidateParts = [];
-      const pushSplit = (text) => {
-        if (!text) return;
-        text.split(/[,/·]/).forEach(part => {
-          const clean = part.trim();
-          if (clean) candidateParts.push(clean);
-        });
-      };
-
-      pushSplit(item.meaning);
-      if (Array.isArray(item.extraMeanings)) {
-        item.extraMeanings.forEach(m => pushSplit(m));
-      }
-
-      for (const cand of candidateParts) {
-        const candFull = normalizeKoreanCore(cand);
-        const candCompact = candFull.replace(/\s+/g, "");
-        if (!candCompact) continue;
-
-        if (userCompact === candCompact) return true;
-        if (userCompact.length >= 2 && (candCompact.includes(userCompact) || userCompact.includes(candCompact))) {
-          return true;
-        }
-
-        const candTokens = candFull.split(/\s+/).filter(t => t.length >= 2);
-        if (candTokens.some(tok => userCompact.includes(tok.replace(/\s+/g, "")))) {
-          return true;
-        }
-      }
-
-      return false;
-    }
-
-    function checkAnswer(userInput, item) {
-      if (direction === "KO_EN") {
-        const u = normalizeEnglish(userInput);
-        const targetMain = normalizeEnglish(item.word);
-        const targetAlt = normalizeEnglish(item.word.replace(/\(.*?\)/g, ""));
-        return Boolean(u && (u === targetMain || (targetAlt && u === targetAlt)));
-      } else {
-        return checkKoreanAnswer(userInput, item);
-      }
-    }
-
-    function syncDirectionUI() {
-      document.getElementById("dirEnKo").classList.toggle("active", direction === "EN_KO");
-      document.getElementById("dirKoEn").classList.toggle("active", direction === "KO_EN");
-      renderFlashcard();
-      if (document.getElementById("panel-quiz").classList.contains("active")) {
-        startQuiz();
-      }
-    }
-
-    function rebuildDeck(resetIdx = true) {
-      const list = getFilteredWords();
-      cardDeck = list;
-      if (resetIdx) cardIndex = 0;
-      else if (cardIndex >= cardDeck.length) cardIndex = Math.max(0, cardDeck.length - 1);
-      isFlipped = false;
-      renderFlashcard();
-    }
-
-    function renderFlashcard() {
-      const counterEl = document.getElementById("fcCounter");
-      const box = document.getElementById("flashcardBox");
-
-      if (!cardDeck || cardDeck.length === 0) {
-        counterEl.textContent = "0 / 0";
-        document.getElementById("fcUnit").textContent = currentUnit === "ALL" ? "전체 단원" : currentUnit;
-        document.getElementById("fcPos").textContent = "-";
-        document.getElementById("fcStatus").textContent = "없음";
-        document.getElementById("fcStatus").className = "status-tag new";
-        document.getElementById("fcHint").textContent = "선택한 조건에 맞는 단어가 없어요";
-        document.getElementById("fcFrontText").textContent = "필터를 바꿔보세요";
-        document.getElementById("fcFrontAudioRow").style.display = "none";
-        document.getElementById("fcBackDetails").style.display = "none";
-        return;
-      }
-
-      const item = cardDeck[cardIndex];
-      const st = getStatus(item.id);
-      counterEl.textContent = `${cardIndex + 1} / ${cardDeck.length}`;
-      document.getElementById("fcUnit").textContent = `${item.unit} #${item.no}`;
-      document.getElementById("fcPos").textContent = item.pos;
-
-      const statusEl = document.getElementById("fcStatus");
-      if (st === "DONE") {
-        statusEl.textContent = "암기 완료";
-        statusEl.className = "status-tag done";
-      } else if (st === "REVIEW") {
-        statusEl.textContent = "복습 필요";
-        statusEl.className = "status-tag wrong";
-      } else {
-        statusEl.textContent = "미학습";
-        statusEl.className = "status-tag new";
-      }
-
-      const frontAudioRow = document.getElementById("fcFrontAudioRow");
-      const backDetails = document.getElementById("fcBackDetails");
-
-      if (direction === "EN_KO") {
-        document.getElementById("fcHint").textContent = "영어 단어를 보고 한국어 뜻을 떠올려 보세요";
-        document.getElementById("fcFrontText").textContent = item.word;
-        frontAudioRow.style.display = "inline-flex";
-        document.getElementById("fcBackMain").textContent = item.meaning;
-        document.getElementById("fcBackAudioRow").innerHTML = "";
-      } else {
-        document.getElementById("fcHint").textContent = "한국어 뜻을 보고 영어 단어를 떠올려 보세요";
-        document.getElementById("fcFrontText").textContent = item.meaning;
-        frontAudioRow.style.display = "none";
-        document.getElementById("fcBackMain").textContent = item.word;
-        document.getElementById("fcBackAudioRow").innerHTML =
-          `<button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakBackWord">🔊 정답 단어 듣기</button>`;
-        const backSpeakBtn = document.getElementById("btnSpeakBackWord");
-        if (backSpeakBtn) {
-          bindStopPropagation(backSpeakBtn);
-          backSpeakBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            speakEnglish(item.word, 0.92);
-          });
-        }
-      }
-
-      document.getElementById("fcBackPos").textContent = item.pos;
-
-      const synAntRow = document.getElementById("fcSynAntRow");
-      const synParts = [];
-      if (item.synonym) synParts.push(`<span><strong style="color:var(--muted);">유의어:</strong> ${item.synonym}</span>`);
-      if (item.antonym) synParts.push(`<span><strong style="color:var(--muted);">반의어:</strong> ${item.antonym}</span>`);
-      synAntRow.innerHTML = synParts.join("");
-      synAntRow.style.display = synParts.length > 0 ? "flex" : "none";
-
-      document.getElementById("fcExample").textContent = item.example;
-      backDetails.style.display = isFlipped ? "grid" : "none";
-      document.getElementById("fcFooterTip").textContent = isFlipped
-        ? "아래 버튼으로 암기 상태를 기록하거나 다음 카드로 넘어가세요"
-        : "카드를 누르거나 스페이스바를 눌러 정답을 확인하세요";
-      box.setAttribute("aria-expanded", String(isFlipped));
-    }
-
-    function startQuiz() {
-      const pool = getFilteredWords();
-      const source = pool.length > 0 ? pool : VOCAB_DATA;
-      quizDeck = shuffleArray(source).slice(0, Math.min(10, source.length));
-      quizIndex = 0;
-      quizScore = 0;
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      const container = document.getElementById("quizCardContainer");
-      if (!quizDeck || quizDeck.length === 0) {
-        container.innerHTML = `<div class="empty-box">출제할 단어가 없습니다. 필터를 변경해 주세요.</div>`;
-        return;
-      }
-
-      if (quizIndex >= quizDeck.length) {
-        const pct = Math.round((quizScore / quizDeck.length) * 100);
-        container.innerHTML = `
-          <div style="text-align:center; padding: 20px 10px;">
-            <div style="font-size:2.2rem; margin-bottom:8px;">🎉</div>
-            <h2 style="font-size:1.5rem; margin-bottom:8px;">퀴즈 완료! 수윤이 정말 잘했어요!</h2>
-            <p style="color:var(--muted); margin-bottom:18px;">
-              총 <strong>${quizDeck.length}문제</strong> 중 <strong>${quizScore}문제</strong> 정답 (${pct}점)
-            </p>
-            <button type="button" class="btn btn-primary" id="btnRestartQuiz">다시 도전하기</button>
-          </div>
-        `;
-        document.getElementById("btnRestartQuiz").addEventListener("click", startQuiz);
-        return;
-      }
-
-      quizAnswered = false;
-      const item = quizDeck[quizIndex];
-
-      document.getElementById("quizProgress").textContent = `문제 ${quizIndex + 1} / ${quizDeck.length}`;
-      document.getElementById("quizUnitBadge").textContent = `${item.unit} #${item.no}`;
-      document.getElementById("quizScoreText").textContent = `정답 ${quizScore}개`;
-
-      const inputEl = document.getElementById("quizAnswerInput");
-      const submitBtn = document.getElementById("btnSubmitQuiz");
-      const giveUpBtn = document.getElementById("btnGiveUpQuiz");
-      const feedbackEl = document.getElementById("quizFeedback");
-      const audioArea = document.getElementById("quizAudioArea");
-
-      inputEl.value = "";
-      inputEl.disabled = false;
-      submitBtn.disabled = false;
-      giveUpBtn.disabled = false;
-      feedbackEl.className = "quiz-feedback";
-      audioArea.innerHTML = "";
-
-      if (direction === "EN_KO") {
-        document.getElementById("quizDirectionHint").textContent = "영어를 보고 알맞은 한국어 뜻을 입력하세요 (핵심 의미가 맞으면 정답)";
-        document.getElementById("quizPromptText").textContent = item.word;
-        document.getElementById("quizPosHint").textContent = `품사: ${item.pos}`;
-        inputEl.placeholder = "한국어 뜻을 입력하세요 (예: 목적지)";
-        audioArea.innerHTML = `<button type="button" class="btn btn-soft" id="btnQuizSpeak">🔊 발음 듣기</button>`;
-        const qSpeakBtn = document.getElementById("btnQuizSpeak");
-        bindStopPropagation(qSpeakBtn);
-        qSpeakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
-      } else {
-        document.getElementById("quizDirectionHint").textContent = "한국어 뜻을 보고 알맞은 영어 단어를 입력하세요";
-        document.getElementById("quizPromptText").textContent = item.meaning;
-        document.getElementById("quizPosHint").textContent = `품사: ${item.pos}`;
-        inputEl.placeholder = "영어 단어를 입력하세요";
-      }
-
-      setTimeout(() => inputEl.focus(), 40);
-    }
-
-    function finalizeQuizTurn(isCorrect, gaveUp = false) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-
-      const item = quizDeck[quizIndex];
-      const inputEl = document.getElementById("quizAnswerInput");
-      const submitBtn = document.getElementById("btnSubmitQuiz");
-      const giveUpBtn = document.getElementById("btnGiveUpQuiz");
-      const feedbackEl = document.getElementById("quizFeedback");
-      const titleEl = document.getElementById("feedbackTitle");
-      const detailEl = document.getElementById("feedbackDetail");
-      const exEl = document.getElementById("feedbackExample");
-
-      inputEl.disabled = true;
-      submitBtn.disabled = true;
-      giveUpBtn.disabled = true;
-
-      if (isCorrect) {
-        quizScore++;
-        setStatus(item.id, "DONE");
-        feedbackEl.className = "quiz-feedback show correct";
-        titleEl.textContent = "정답이에요! 멋져요 👏";
-      } else {
-        setStatus(item.id, "REVIEW");
-        feedbackEl.className = "quiz-feedback show wrong";
-        titleEl.textContent = gaveUp ? "정답을 확인해 볼까요?" : "아쉬워요! 다시 한번 살펴봐요";
-      }
-
-      detailEl.innerHTML = `
-        <strong>영어:</strong> ${item.word} (${item.pos})<br/>
-        <strong>교재 뜻:</strong> ${item.meaning}
-      `;
-      exEl.innerHTML = `
-        <strong>예문:</strong> ${item.example}
-        <button type="button" class="mini-btn" id="btnFeedbackSpeak" style="margin-left:8px;">🔊 발음</button>
-      `;
-
-      const speakBtn = document.getElementById("btnFeedbackSpeak");
-      if (speakBtn) {
-        bindStopPropagation(speakBtn);
-        speakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
-      }
-
-      if (direction === "KO_EN") {
-        speakEnglish(item.word, 0.92);
-      }
-
-      document.getElementById("quizScoreText").textContent = `정답 ${quizScore}개`;
-    }
-
-    function renderWordList() {
-      const tbody = document.getElementById("wordListTbody");
-      const query = (document.getElementById("wordSearchInput").value || "").trim().toLowerCase();
-
-      const rows = VOCAB_DATA.filter(item => {
-        const unitOk = currentUnit === "ALL" || item.unit === currentUnit;
-        const st = getStatus(item.id);
-        const filterOk = currentFilter === "ALL" || st === currentFilter;
-        const searchOk =
-          !query ||
-          item.word.toLowerCase().includes(query) ||
-          item.meaning.toLowerCase().includes(query) ||
-          item.example.toLowerCase().includes(query) ||
-          (item.synonym && item.synonym.toLowerCase().includes(query)) ||
-          (item.antonym && item.antonym.toLowerCase().includes(query));
-        return unitOk && filterOk && searchOk;
-      });
-
-      document.getElementById("listCountLabel").textContent = `${rows.length}개 단어`;
-
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--muted);">조건에 맞는 단어가 없어요.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(item => {
-        const st = getStatus(item.id);
-        const badge =
-          st === "DONE"
-            ? `<span class="status-tag done">암기 완료</span>`
-            : st === "REVIEW"
-            ? `<span class="status-tag wrong">복습 필요</span>`
-            : `<span class="status-tag new">미학습</span>`;
-
-        const synAnt = [
-          item.synonym ? `<div><strong style="color:var(--muted);">유의:</strong> ${item.synonym}</div>` : "",
-          item.antonym ? `<div><strong style="color:var(--muted);">반의:</strong> ${item.antonym}</div>` : ""
-        ].join("") || `<span style="color:var(--muted);">-</span>`;
-
-        return `
-          <tr>
-            <td>
-              <div class="word-cell-main">#${item.no} ${item.word}</div>
-              <div style="font-size:0.76rem; color:var(--muted);">${item.unit}</div>
-              <div class="word-cell-ex">${item.example}</div>
-            </td>
-            <td><span class="pos-tag">${item.pos}</span></td>
-            <td style="font-weight:700;">${item.meaning}</td>
-            <td>${synAnt}</td>
-            <td>
-              <div style="margin-bottom:6px;">${badge}</div>
-              <button type="button" class="mini-btn list-speak-btn" data-word="${encodeURIComponent(item.word)}">🔊 단어</button>
-              <button type="button" class="mini-btn list-ex-btn" data-ex="${encodeURIComponent(item.example)}">🔊 예문</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll(".list-speak-btn").forEach(btn => {
-        bindStopPropagation(btn);
-        btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.word), 0.92));
-      });
-      tbody.querySelectorAll(".list-ex-btn").forEach(btn => {
-        bindStopPropagation(btn);
-        btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.ex), 0.95));
-      });
-    }
-
-    function init() {
-      const unitSelect = document.getElementById("unitSelect");
-      const units = Array.from(new Set(VOCAB_DATA.map(d => d.unit)));
-      units.forEach(u => {
-        const opt = document.createElement("option");
-        opt.value = u;
-        opt.textContent = u;
-        unitSelect.appendChild(opt);
-      });
-
-      document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.addEventListener("click", () => switchTab(tab.dataset.tab));
-      });
-
-      unitSelect.addEventListener("change", () => {
-        currentUnit = unitSelect.value;
-        rebuildDeck(true);
-        renderWordList();
-        renderUnitMenu();
-        if (document.getElementById("panel-quiz").classList.contains("active")) startQuiz();
-      });
-
-      document.querySelectorAll(".chip-btn[data-filter]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".chip-btn[data-filter]").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentFilter = btn.dataset.filter;
-          rebuildDeck(true);
-          renderWordList();
-          if (document.getElementById("panel-quiz").classList.contains("active")) startQuiz();
-        });
-      });
-
-      document.getElementById("dirEnKo").addEventListener("click", () => {
-        direction = "EN_KO";
-        saveDirection(direction);
-        syncDirectionUI();
-      });
-
-      document.getElementById("dirKoEn").addEventListener("click", () => {
-        direction = "KO_EN";
-        saveDirection(direction);
-        syncDirectionUI();
-      });
-
-      const fcBox = document.getElementById("flashcardBox");
-      fcBox.addEventListener("click", () => {
-        if (!cardDeck || cardDeck.length === 0) return;
-        isFlipped = !isFlipped;
-        renderFlashcard();
-      });
-
-      fcBox.addEventListener("keydown", (e) => {
-        if (e.code === "Space" || e.key === " ") {
-          e.preventDefault();
-          if (!cardDeck || cardDeck.length === 0) return;
-          isFlipped = !isFlipped;
-          renderFlashcard();
-        }
-      });
-
-      const speakFrontBtn = document.getElementById("btnSpeakFront");
-      bindStopPropagation(speakFrontBtn);
-      speakFrontBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const item = cardDeck[cardIndex];
-        if (item) speakEnglish(item.word, 0.92);
-      });
-
-      const speakExBtn = document.getElementById("btnSpeakExample");
-      bindStopPropagation(speakExBtn);
-      speakExBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const item = cardDeck[cardIndex];
-        if (item) speakEnglish(item.example, 0.95);
-      });
-
-      document.getElementById("btnPrevCard").addEventListener("click", () => {
-        if (!cardDeck.length) return;
-        cardIndex = (cardIndex - 1 + cardDeck.length) % cardDeck.length;
-        isFlipped = false;
-        renderFlashcard();
-      });
-
-      document.getElementById("btnNextCard").addEventListener("click", () => {
-        if (!cardDeck.length) return;
-        cardIndex = (cardIndex + 1) % cardDeck.length;
-        isFlipped = false;
-        renderFlashcard();
-      });
-
-      document.getElementById("btnMarkDone").addEventListener("click", () => {
-        const item = cardDeck[cardIndex];
-        if (!item) return;
-        setStatus(item.id, "DONE");
-        cardIndex = (cardIndex + 1) % cardDeck.length;
-        isFlipped = false;
-        renderFlashcard();
-        renderWordList();
-      });
-
-      document.getElementById("btnMarkReview").addEventListener("click", () => {
-        const item = cardDeck[cardIndex];
-        if (!item) return;
-        setStatus(item.id, "REVIEW");
-        cardIndex = (cardIndex + 1) % cardDeck.length;
-        isFlipped = false;
-        renderFlashcard();
-        renderWordList();
-      });
-
-      document.getElementById("btnShuffleCards").addEventListener("click", () => {
-        cardDeck = shuffleArray(cardDeck);
-        cardIndex = 0;
-        isFlipped = false;
-        renderFlashcard();
-      });
-
-      document.getElementById("quizForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (quizAnswered || !quizDeck[quizIndex]) return;
-        const val = document.getElementById("quizAnswerInput").value;
-        const ok = checkAnswer(val, quizDeck[quizIndex]);
-        finalizeQuizTurn(ok, false);
-      });
-
-      document.getElementById("btnGiveUpQuiz").addEventListener("click", () => {
-        if (quizAnswered || !quizDeck[quizIndex]) return;
-        finalizeQuizTurn(false, true);
-      });
-
-      document.getElementById("btnNextQuiz").addEventListener("click", () => {
-        quizIndex++;
-        renderQuizQuestion();
-      });
-
-      document.getElementById("wordSearchInput").addEventListener("input", renderWordList);
-
-      document.getElementById("btnResetProgress").addEventListener("click", () => {
-        if (confirm("수윤이의 암기 완료 및 복습 기록을 모두 초기화할까요?")) {
-          progress = {};
-          saveProgress();
-          updateStats();
-          rebuildDeck(false);
-          renderWordList();
-          renderUnitMenu();
-        }
-      });
-
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        refreshVoices();
-        if (window.speechSynthesis.addEventListener) {
-          window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
-        }
-      }
-
-      updateStats();
-      cardDeck = getFilteredWords();
-      syncDirectionUI();
-      renderWordList();
-      renderUnitMenu();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+    let quizIndex =
