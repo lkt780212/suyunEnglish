@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>수윤이의 영어 단어 암기장 &amp; 퀴즈</title>
+  <title>수윤이의 영어 단어 암기장 & 퀴즈</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -985,6 +985,38 @@
 
   <script>
     const VOCAB_DATA = [
+      // Unit 9 Vehicles (1~30)
+      { id: "u09-01", unit: "Unit 9 Vehicles", no: 1, word: "affordable", pos: "adj.", meaning: "감당할 수 있는, (가격이) 알맞은", extraMeanings: ["감당할 수 있는", "알맞은", "합리적인"], synonym: "reasonable", antonym: "", example: "Tim wants to find an affordable package tour because he wants to travel cheaply." },
+      { id: "u09-02", unit: "Unit 9 Vehicles", no: 2, word: "assembly line", pos: "n.", meaning: "생산[조립] 라인", extraMeanings: ["생산 라인", "조립 라인"], synonym: "", antonym: "", example: "The assembly line of the 21st century will see an increase in robot workers." },
+      { id: "u09-03", unit: "Unit 9 Vehicles", no: 3, word: "attach", pos: "v.", meaning: "붙이다, 첨부하다", extraMeanings: ["붙이다", "첨부하다"], synonym: "stick", antonym: "", example: "I will attach the notice of my book club's first meeting to the bulletin board." },
+      { id: "u09-04", unit: "Unit 9 Vehicles", no: 4, word: "automatically", pos: "adv.", meaning: "자동으로", extraMeanings: ["자동으로"], synonym: "", antonym: "", example: "Most of the machines at the factory run automatically without any humans." },
+      { id: "u09-05", unit: "Unit 9 Vehicles", no: 5, word: "automobile", pos: "n.", meaning: "자동차", extraMeanings: ["자동차", "차"], synonym: "", antonym: "", example: "The invention of the automobile made people's lives much more convenient." },
+      { id: "u09-06", unit: "Unit 9 Vehicles", no: 6, word: "charge", pos: "v.", meaning: "(전기를) 충전하다", extraMeanings: ["충전하다"], synonym: "", antonym: "", example: "Amy couldn't answer my calls yesterday because she forgot to charge her phone." },
+      { id: "u09-07", unit: "Unit 9 Vehicles", no: 7, word: "come up with", pos: "phr.", meaning: "~을 생각해내다, 제시하다", extraMeanings: ["생각해내다", "제시하다", "떠올리다"], synonym: "", antonym: "", example: "It is said that Newton came up with the idea of gravity due to a falling apple." },
+      { id: "u09-08", unit: "Unit 9 Vehicles", no: 8, word: "destination", pos: "n.", meaning: "목적지", extraMeanings: ["목적지", "도착지"], synonym: "", antonym: "", example: "The guide said our destination next week would be Toronto International Airport." },
+      { id: "u09-09", unit: "Unit 9 Vehicles", no: 9, word: "exhaust", pos: "n.", meaning: "배기가스", extraMeanings: ["배기가스", "매연"], synonym: "emission", antonym: "", example: "Older cars are bad for the environment because they release lots of exhaust into the air." },
+      { id: "u09-10", unit: "Unit 9 Vehicles", no: 10, word: "industrial", pos: "adj.", meaning: "산업의", extraMeanings: ["산업의", "공업의"], synonym: "", antonym: "", example: "Jim lives in an industrial area where the economy is based on automobile manufacturing." },
+      { id: "u09-11", unit: "Unit 9 Vehicles", no: 11, word: "inefficient", pos: "adj.", meaning: "비효율적인", extraMeanings: ["비효율적인"], synonym: "", antonym: "", example: "Playing games while studying is an inefficient way to prepare for a test." },
+      { id: "u09-12", unit: "Unit 9 Vehicles", no: 12, word: "institute", pos: "n.", meaning: "기관, 협회", extraMeanings: ["기관", "협회", "연구소"], synonym: "", antonym: "", example: "Heather donated money to help found an institute that studies world hunger." },
+      { id: "u09-13", unit: "Unit 9 Vehicles", no: 13, word: "intend", pos: "v.", meaning: "의도[작정]하다", extraMeanings: ["의도하다", "작정하다"], synonym: "", antonym: "", example: "The campaign will be intended to encourage the public to protect the ocean." },
+      { id: "u09-14", unit: "Unit 9 Vehicles", no: 14, word: "locate", pos: "v.", meaning: "위치를 찾아내다", extraMeanings: ["찾아내다", "위치를 찾다"], synonym: "find", antonym: "", example: "I want to locate our hotel using navigation, but I can't find it." },
+      { id: "u09-15", unit: "Unit 9 Vehicles", no: 15, word: "make a switch", pos: "phr.", meaning: "변경하다, 바꾸다", extraMeanings: ["변경하다", "바꾸다", "전환하다"], synonym: "swap", antonym: "", example: "My sister can make the switch from English to Korean easily." },
+      { id: "u09-16", unit: "Unit 9 Vehicles", no: 16, word: "mass production", pos: "n.", meaning: "대량 생산", extraMeanings: ["대량 생산"], synonym: "", antonym: "", example: "The invention of mass production has allowed many people to own products." },
+      { id: "u09-17", unit: "Unit 9 Vehicles", no: 17, word: "modular", pos: "adj.", meaning: "조립식의, 모듈식의", extraMeanings: ["조립식의", "모듈식의"], synonym: "", antonym: "", example: "Smartphones are assembled with many modular parts." },
+      { id: "u09-18", unit: "Unit 9 Vehicles", no: 18, word: "motorized", pos: "adj.", meaning: "엔진이 달린", extraMeanings: ["엔진이 달린", "동력식의"], synonym: "", antonym: "", example: "My granddad has had difficulty moving, so he started to use a motorized wheelchair." },
+      { id: "u09-19", unit: "Unit 9 Vehicles", no: 19, word: "phase out", pos: "phr.", meaning: "~을 단계적으로 중단하다", extraMeanings: ["단계적으로 중단하다", "점진적으로 폐지하다"], synonym: "", antonym: "", example: "The city plans to phase out gasoline engines and replace them with electric ones." },
+      { id: "u09-20", unit: "Unit 9 Vehicles", no: 20, word: "pilot", pos: "v.", meaning: "(차량 등을) 조종하다", extraMeanings: ["조종하다", "운전하다"], synonym: "", antonym: "", example: "Car makers expect to phase out gasoline powered cars soon." },
+      { id: "u09-21", unit: "Unit 9 Vehicles", no: 21, word: "pledge", pos: "v.", meaning: "맹세[서약]하다", extraMeanings: ["맹세하다", "서약하다"], synonym: "swear", antonym: "", example: "Is there anyone able to pilot the boat into the harbor for me?" },
+      { id: "u09-22", unit: "Unit 9 Vehicles", no: 22, word: "promote", pos: "v.", meaning: "홍보하다", extraMeanings: ["홍보하다", "촉진하다"], synonym: "", antonym: "", example: "Our local coffee shops pledge to do all they can to reduce waste and save the environment." },
+      { id: "u09-23", unit: "Unit 9 Vehicles", no: 23, word: "replica", pos: "n.", meaning: "복제품, 모형", extraMeanings: ["복제품", "모형"], synonym: "copy", antonym: "", example: "The company started an advertising campaign to promote their new app." },
+      { id: "u09-24", unit: "Unit 9 Vehicles", no: 24, word: "sustainable", pos: "adj.", meaning: "지속 가능한", extraMeanings: ["지속 가능한"], synonym: "renewable", antonym: "", example: "There is a replica of the original Benz Patent-Motorwagen on display in my local museum." },
+      { id: "u09-25", unit: "Unit 9 Vehicles", no: 25, word: "take apart", pos: "phr.", meaning: "~을 분해하다", extraMeanings: ["분해하다"], synonym: "", antonym: "", example: "We should try to use more energy from sustainable sources." },
+      { id: "u09-26", unit: "Unit 9 Vehicles", no: 26, word: "weakness", pos: "n.", meaning: "약점, 단점", extraMeanings: ["약점", "단점"], synonym: "", antonym: "advantage", example: "When my sister is bored, she likes to take apart and then rebuild her computer." },
+      { id: "u09-27", unit: "Unit 9 Vehicles", no: 27, word: "somewhat", pos: "adv.", meaning: "어느정도, 약간, 다소", extraMeanings: ["어느 정도", "약간", "다소"], synonym: "", antonym: "", example: "A weakness of the device is that it can break easily." },
+      { id: "u09-28", unit: "Unit 9 Vehicles", no: 28, word: "furthermore", pos: "adv.", meaning: "게다가", extraMeanings: ["게다가", "더욱이"], synonym: "", antonym: "", example: "After studying and taking practice exams, his math scores improved somewhat." },
+      { id: "u09-29", unit: "Unit 9 Vehicles", no: 29, word: "adventurous", pos: "adj.", meaning: "모험심이 강한, 모험을 즐기는", extraMeanings: ["모험심이 강한", "모험을 즐기는"], synonym: "", antonym: "", example: "A pepper plant is easy to take care of and, furthermore, looks nice in any garden." },
+      { id: "u09-30", unit: "Unit 9 Vehicles", no: 30, word: "incredible", pos: "adj.", meaning: "믿을 수 없는, 놀라운", extraMeanings: ["믿을 수 없는", "놀라운"], synonym: "", antonym: "", example: "The adventurous tourists wanted to try all of the local food, even live squid." },
+
       // Unit 10 Beyond Obstacles
       { id: "u10-01", unit: "Unit 10 Beyond Obstacles", no: 1, word: "accommodate", pos: "v.", meaning: "맞추다", extraMeanings: ["수용하다", "편의를 제공하다"], synonym: "", antonym: "", example: "The hotel was able to accommodate the singer's demands." },
       { id: "u10-02", unit: "Unit 10 Beyond Obstacles", no: 2, word: "accomplishment", pos: "n.", meaning: "업적, 성취", extraMeanings: ["성취감"], synonym: "achievement", antonym: "", example: "After studying for many months, John was proud of his accomplishment." },
@@ -1498,7 +1530,7 @@
         document.getElementById("quizDirectionHint").textContent = "영어를 보고 알맞은 한국어 뜻을 입력하세요 (핵심 의미가 맞으면 정답)";
         document.getElementById("quizPromptText").textContent = item.word;
         document.getElementById("quizPosHint").textContent = `품사: ${item.pos}`;
-        inputEl.placeholder = "한국어 뜻을 입력하세요 (예: 탐험, 탐사)";
+        inputEl.placeholder = "한국어 뜻을 입력하세요 (예: 목적지)";
         audioArea.innerHTML = `<button type="button" class="btn btn-soft" id="btnQuizSpeak">🔊 발음 듣기</button>`;
         document.getElementById("btnQuizSpeak").addEventListener("click", () => speakEnglish(item.word, 0.92));
       } else {
