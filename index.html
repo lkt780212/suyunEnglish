@@ -30,7 +30,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -237,6 +236,7 @@
       display: block;
     }
 
+    /* Main Unit Menu */
     .unit-menu-header {
       margin-bottom: 14px;
       padding: 0 4px;
@@ -336,6 +336,7 @@
       flex-wrap: wrap;
     }
 
+    /* Flashcard Area */
     .flashcard-meta-top {
       display: flex;
       justify-content: space-between;
@@ -452,8 +453,6 @@
       flex-wrap: wrap;
       justify-content: center;
       margin-top: 6px;
-      position: relative;
-      z-index: 2;
     }
 
     .btn {
@@ -469,7 +468,6 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.16s ease;
-      touch-action: manipulation;
     }
 
     .btn-sm {
@@ -493,7 +491,7 @@
       border: 1px solid #c7d2fe;
     }
 
-    .btn-soft:hover, .btn-soft:active {
+    .btn-soft:hover {
       background: #e0e7ff;
     }
 
@@ -573,6 +571,7 @@
       gap: 10px;
     }
 
+    /* Quiz Panel */
     .quiz-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -668,6 +667,7 @@
       margin-bottom: 10px;
     }
 
+    /* Word List Table Panel */
     .list-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -746,10 +746,9 @@
       cursor: pointer;
       margin-right: 4px;
       margin-bottom: 4px;
-      touch-action: manipulation;
     }
 
-    .mini-btn:hover, .mini-btn:active {
+    .mini-btn:hover {
       background: var(--surface-soft);
       border-color: var(--primary);
     }
@@ -787,10 +786,6 @@
       }
       header.top-header {
         padding: 16px;
-      }
-      .btn.btn-soft {
-        padding: 11px 16px;
-        min-height: 44px;
       }
     }
   </style>
@@ -851,6 +846,7 @@
       </div>
     </section>
 
+    <!-- 0. Main Unit Menu Panel -->
     <section id="panel-units" class="panel active" aria-label="단원 선택 메인 메뉴">
       <div class="unit-menu-header">
         <div class="unit-menu-title">공부할 단원을 선택해 보세요</div>
@@ -859,6 +855,7 @@
       <div class="unit-grid" id="unitGrid"></div>
     </section>
 
+    <!-- 1. Flashcard Panel -->
     <main id="panel-flashcard" class="panel">
       <div class="flashcard-meta-top">
         <span id="fcCounter">0 / 0</span>
@@ -879,7 +876,7 @@
             <div class="prompt-hint" id="fcHint">영어 단어를 보고 뜻을 떠올려 보세요</div>
             <div class="main-word" id="fcFrontText">word</div>
             <div class="audio-row" id="fcFrontAudioRow">
-              <button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakFront">🔊 발음 듣기</button>
+              <button type="button" class="btn btn-soft" id="btnSpeakFront">🔊 발음 듣기</button>
             </div>
 
             <div class="back-details" id="fcBackDetails" style="display:none;">
@@ -893,7 +890,7 @@
               <div class="syn-ant-row" id="fcSynAntRow"></div>
               <div class="example-box">
                 <div class="example-text" id="fcExample"></div>
-                <button type="button" class="mini-btn speak-stop-btn" id="btnSpeakExample" aria-label="예문 발음 듣기">🔊 예문</button>
+                <button type="button" class="mini-btn" id="btnSpeakExample" aria-label="예문 발음 듣기">🔊 예문</button>
               </div>
             </div>
           </div>
@@ -910,6 +907,7 @@
       </div>
     </main>
 
+    <!-- 2. Quiz Panel (Short Answer) -->
     <section id="panel-quiz" class="panel" aria-label="주관식 퀴즈">
       <div class="quiz-card" id="quizCardContainer">
         <div class="quiz-top">
@@ -951,6 +949,7 @@
       </div>
     </section>
 
+    <!-- 3. Word List Panel -->
     <section id="panel-wordlist" class="panel" aria-label="전체 단어장">
       <div class="list-toolbar">
         <input
@@ -986,6 +985,7 @@
 
   <script>
     const VOCAB_DATA = [
+      // Unit 9 Vehicles (1~30)
       { id: "u09-01", unit: "Unit 9 Vehicles", no: 1, word: "affordable", pos: "adj.", meaning: "감당할 수 있는, (가격이) 알맞은", extraMeanings: ["감당할 수 있는", "알맞은", "합리적인"], synonym: "reasonable", antonym: "", example: "Tim wants to find an affordable package tour because he wants to travel cheaply." },
       { id: "u09-02", unit: "Unit 9 Vehicles", no: 2, word: "assembly line", pos: "n.", meaning: "생산[조립] 라인", extraMeanings: ["생산 라인", "조립 라인"], synonym: "", antonym: "", example: "The assembly line of the 21st century will see an increase in robot workers." },
       { id: "u09-03", unit: "Unit 9 Vehicles", no: 3, word: "attach", pos: "v.", meaning: "붙이다, 첨부하다", extraMeanings: ["붙이다", "첨부하다"], synonym: "stick", antonym: "", example: "I will attach the notice of my book club's first meeting to the bulletin board." },
@@ -1017,6 +1017,7 @@
       { id: "u09-29", unit: "Unit 9 Vehicles", no: 29, word: "adventurous", pos: "adj.", meaning: "모험심이 강한, 모험을 즐기는", extraMeanings: ["모험심이 강한", "모험을 즐기는"], synonym: "", antonym: "", example: "A pepper plant is easy to take care of and, furthermore, looks nice in any garden." },
       { id: "u09-30", unit: "Unit 9 Vehicles", no: 30, word: "incredible", pos: "adj.", meaning: "믿을 수 없는, 놀라운", extraMeanings: ["믿을 수 없는", "놀라운"], synonym: "", antonym: "", example: "The adventurous tourists wanted to try all of the local food, even live squid." },
 
+      // Unit 10 Beyond Obstacles
       { id: "u10-01", unit: "Unit 10 Beyond Obstacles", no: 1, word: "accommodate", pos: "v.", meaning: "맞추다", extraMeanings: ["수용하다", "편의를 제공하다"], synonym: "", antonym: "", example: "The hotel was able to accommodate the singer's demands." },
       { id: "u10-02", unit: "Unit 10 Beyond Obstacles", no: 2, word: "accomplishment", pos: "n.", meaning: "업적, 성취", extraMeanings: ["성취감"], synonym: "achievement", antonym: "", example: "After studying for many months, John was proud of his accomplishment." },
       { id: "u10-03", unit: "Unit 10 Beyond Obstacles", no: 3, word: "bully", pos: "v.", meaning: "괴롭히다, 왕따시키다", extraMeanings: ["약자를 괴롭히다"], synonym: "pick on", antonym: "", example: "People who bully those who are weaker and smaller should be punished." },
@@ -1048,6 +1049,7 @@
       { id: "u10-29", unit: "Unit 10 Beyond Obstacles", no: 29, word: "stop ~ from-", pos: "phr.", meaning: "~가 ~하지 못하게 하다", extraMeanings: ["막다", "방해하다"], synonym: "", antonym: "", example: "Shopkeepers put CCTV cameras up around their stores to stop people from stealing." },
       { id: "u10-30", unit: "Unit 10 Beyond Obstacles", no: 30, word: "(be) in charge of", pos: "phr.", meaning: "~을 맡은, ~을 담당하는", extraMeanings: ["책임지고 있는", "담당하는"], synonym: "", antonym: "", example: "A mayor is the man or woman who is in charge of a city government." },
 
+      // Unit 11 Music
       { id: "u11-01", unit: "Unit 11 Music", no: 1, word: "accompaniment", pos: "n.", meaning: "(음악의) 반주", extraMeanings: ["반주"], synonym: "", antonym: "", example: "When Sam sang at the wedding, his accompaniment was simply a piano." },
       { id: "u11-02", unit: "Unit 11 Music", no: 2, word: "compose", pos: "v.", meaning: "작곡하다, (연설, 편지, 시를) 쓰다", extraMeanings: ["작곡하다", "구성하다", "쓰다"], synonym: "", antonym: "", example: "Mozart started to compose his own music when he was just five years old." },
       { id: "u11-03", unit: "Unit 11 Music", no: 3, word: "disturbed", pos: "adj.", meaning: "정신적 장애가 있는, 매우 불안한", extraMeanings: ["불안정한", "혼란스러운"], synonym: "unstable", antonym: "", example: "Dr. Howser is very good at treating the psychologically disturbed patients." },
@@ -1079,6 +1081,7 @@
       { id: "u11-29", unit: "Unit 11 Music", no: 29, word: "calming", pos: "adj.", meaning: "진정하는, 진정시키는", extraMeanings: ["차분하게 하는"], synonym: "", antonym: "", example: "Charlie's grandmother likes knitting because she thinks it is peaceful and calming." },
       { id: "u11-30", unit: "Unit 11 Music", no: 30, word: "feel free to ~", pos: "phr.", meaning: "~을 마음대로 하다", extraMeanings: ["편하게 ~하다", "부담 없이 ~하다"], synonym: "", antonym: "", example: "When you enter the museum, feel free to look around and explore by yourself." },
 
+      // Unit 12 Environment
       { id: "u12-01", unit: "Unit 12 Environment", no: 1, word: "accumulate", pos: "v.", meaning: "축적되다, 모이다", extraMeanings: ["쌓이다", "모으다"], synonym: "gather", antonym: "", example: "Microplastics do not disappear but accumulate in the bodies of living things." },
       { id: "u12-02", unit: "Unit 12 Environment", no: 2, word: "airborne", pos: "adj.", meaning: "공기로 운반되는, 공기 중에 떠다니는", extraMeanings: ["공중의", "공기 중의"], synonym: "", antonym: "", example: "Airborne microplastics are so light that they can go anywhere." },
       { id: "u12-03", unit: "Unit 12 Environment", no: 3, word: "average", pos: "n.", meaning: "평균", extraMeanings: ["평균치"], synonym: "", antonym: "", example: "I found the average of the total grade, and I was disappointed." },
@@ -1194,6 +1197,7 @@
         if (synth.paused) {
           try { synth.resume(); } catch (e) {}
         }
+        try { synth.cancel(); } catch (e) {}
 
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "en-US";
@@ -1212,20 +1216,8 @@
           if (activeUtterance === utter) activeUtterance = null;
         };
 
-        if (synth.speaking || synth.pending) {
-          try { synth.cancel(); } catch (e) {}
-        }
         synth.speak(utter);
       } catch (e) {}
-    }
-
-    function bindStopPropagation(el) {
-      if (!el) return;
-      ["touchstart", "pointerdown", "mousedown"].forEach(evtName => {
-        el.addEventListener(evtName, (e) => {
-          e.stopPropagation();
-        }, { passive: true });
-      });
     }
 
     function getStatus(id) {
@@ -1495,10 +1487,9 @@
         frontAudioRow.style.display = "none";
         document.getElementById("fcBackMain").textContent = item.word;
         document.getElementById("fcBackAudioRow").innerHTML =
-          `<button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakBackWord">🔊 정답 단어 듣기</button>`;
+          `<button type="button" class="btn btn-soft" id="btnSpeakBackWord">🔊 정답 단어 듣기</button>`;
         const backSpeakBtn = document.getElementById("btnSpeakBackWord");
         if (backSpeakBtn) {
-          bindStopPropagation(backSpeakBtn);
           backSpeakBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             speakEnglish(item.word, 0.92);
@@ -1581,9 +1572,7 @@
         document.getElementById("quizPosHint").textContent = `품사: ${item.pos}`;
         inputEl.placeholder = "한국어 뜻을 입력하세요 (예: 목적지)";
         audioArea.innerHTML = `<button type="button" class="btn btn-soft" id="btnQuizSpeak">🔊 발음 듣기</button>`;
-        const qSpeakBtn = document.getElementById("btnQuizSpeak");
-        bindStopPropagation(qSpeakBtn);
-        qSpeakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
+        document.getElementById("btnQuizSpeak").addEventListener("click", () => speakEnglish(item.word, 0.92));
       } else {
         document.getElementById("quizDirectionHint").textContent = "한국어 뜻을 보고 알맞은 영어 단어를 입력하세요";
         document.getElementById("quizPromptText").textContent = item.meaning;
@@ -1633,7 +1622,6 @@
 
       const speakBtn = document.getElementById("btnFeedbackSpeak");
       if (speakBtn) {
-        bindStopPropagation(speakBtn);
         speakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
       }
 
@@ -1703,11 +1691,9 @@
       }).join("");
 
       tbody.querySelectorAll(".list-speak-btn").forEach(btn => {
-        bindStopPropagation(btn);
         btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.word), 0.92));
       });
       tbody.querySelectorAll(".list-ex-btn").forEach(btn => {
-        bindStopPropagation(btn);
         btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.ex), 0.95));
       });
     }
@@ -1773,17 +1759,13 @@
         }
       });
 
-      const speakFrontBtn = document.getElementById("btnSpeakFront");
-      bindStopPropagation(speakFrontBtn);
-      speakFrontBtn.addEventListener("click", (e) => {
+      document.getElementById("btnSpeakFront").addEventListener("click", (e) => {
         e.stopPropagation();
         const item = cardDeck[cardIndex];
         if (item) speakEnglish(item.word, 0.92);
       });
 
-      const speakExBtn = document.getElementById("btnSpeakExample");
-      bindStopPropagation(speakExBtn);
-      speakExBtn.addEventListener("click", (e) => {
+      document.getElementById("btnSpeakExample").addEventListener("click", (e) => {
         e.stopPropagation();
         const item = cardDeck[cardIndex];
         if (item) speakEnglish(item.example, 0.95);
