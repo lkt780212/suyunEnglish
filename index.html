@@ -30,6 +30,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -236,7 +237,6 @@
       display: block;
     }
 
-    /* Main Unit Menu */
     .unit-menu-header {
       margin-bottom: 14px;
       padding: 0 4px;
@@ -336,7 +336,6 @@
       flex-wrap: wrap;
     }
 
-    /* Flashcard Area */
     .flashcard-meta-top {
       display: flex;
       justify-content: space-between;
@@ -453,6 +452,8 @@
       flex-wrap: wrap;
       justify-content: center;
       margin-top: 6px;
+      position: relative;
+      z-index: 2;
     }
 
     .btn {
@@ -468,6 +469,7 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.16s ease;
+      touch-action: manipulation;
     }
 
     .btn-sm {
@@ -491,7 +493,7 @@
       border: 1px solid #c7d2fe;
     }
 
-    .btn-soft:hover {
+    .btn-soft:hover, .btn-soft:active {
       background: #e0e7ff;
     }
 
@@ -571,7 +573,6 @@
       gap: 10px;
     }
 
-    /* Quiz Panel */
     .quiz-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -667,7 +668,6 @@
       margin-bottom: 10px;
     }
 
-    /* Word List Table Panel */
     .list-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -746,9 +746,10 @@
       cursor: pointer;
       margin-right: 4px;
       margin-bottom: 4px;
+      touch-action: manipulation;
     }
 
-    .mini-btn:hover {
+    .mini-btn:hover, .mini-btn:active {
       background: var(--surface-soft);
       border-color: var(--primary);
     }
@@ -786,6 +787,10 @@
       }
       header.top-header {
         padding: 16px;
+      }
+      .btn.btn-soft {
+        padding: 11px 16px;
+        min-height: 44px;
       }
     }
   </style>
@@ -876,7 +881,7 @@
             <div class="prompt-hint" id="fcHint">영어 단어를 보고 뜻을 떠올려 보세요</div>
             <div class="main-word" id="fcFrontText">word</div>
             <div class="audio-row" id="fcFrontAudioRow">
-              <button type="button" class="btn btn-soft" id="btnSpeakFront">🔊 발음 듣기</button>
+              <button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakFront">🔊 발음 듣기</button>
             </div>
 
             <div class="back-details" id="fcBackDetails" style="display:none;">
@@ -890,7 +895,7 @@
               <div class="syn-ant-row" id="fcSynAntRow"></div>
               <div class="example-box">
                 <div class="example-text" id="fcExample"></div>
-                <button type="button" class="mini-btn" id="btnSpeakExample" aria-label="예문 발음 듣기">🔊 예문</button>
+                <button type="button" class="mini-btn speak-stop-btn" id="btnSpeakExample" aria-label="예문 발음 듣기">🔊 예문</button>
               </div>
             </div>
           </div>
@@ -1197,7 +1202,6 @@
         if (synth.paused) {
           try { synth.resume(); } catch (e) {}
         }
-        try { synth.cancel(); } catch (e) {}
 
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "en-US";
@@ -1216,8 +1220,20 @@
           if (activeUtterance === utter) activeUtterance = null;
         };
 
+        if (synth.speaking || synth.pending) {
+          try { synth.cancel(); } catch (e) {}
+        }
         synth.speak(utter);
       } catch (e) {}
+    }
+
+    function bindStopPropagation(el) {
+      if (!el) return;
+      ["touchstart", "pointerdown", "mousedown"].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.stopPropagation();
+        }, { passive: true });
+      });
     }
 
     function getStatus(id) {
@@ -1487,9 +1503,10 @@
         frontAudioRow.style.display = "none";
         document.getElementById("fcBackMain").textContent = item.word;
         document.getElementById("fcBackAudioRow").innerHTML =
-          `<button type="button" class="btn btn-soft" id="btnSpeakBackWord">🔊 정답 단어 듣기</button>`;
+          `<button type="button" class="btn btn-soft speak-stop-btn" id="btnSpeakBackWord">🔊 정답 단어 듣기</button>`;
         const backSpeakBtn = document.getElementById("btnSpeakBackWord");
         if (backSpeakBtn) {
+          bindStopPropagation(backSpeakBtn);
           backSpeakBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             speakEnglish(item.word, 0.92);
@@ -1572,7 +1589,9 @@
         document.getElementById("quizPosHint").textContent = `품사: ${item.pos}`;
         inputEl.placeholder = "한국어 뜻을 입력하세요 (예: 목적지)";
         audioArea.innerHTML = `<button type="button" class="btn btn-soft" id="btnQuizSpeak">🔊 발음 듣기</button>`;
-        document.getElementById("btnQuizSpeak").addEventListener("click", () => speakEnglish(item.word, 0.92));
+        const qSpeakBtn = document.getElementById("btnQuizSpeak");
+        bindStopPropagation(qSpeakBtn);
+        qSpeakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
       } else {
         document.getElementById("quizDirectionHint").textContent = "한국어 뜻을 보고 알맞은 영어 단어를 입력하세요";
         document.getElementById("quizPromptText").textContent = item.meaning;
@@ -1622,6 +1641,7 @@
 
       const speakBtn = document.getElementById("btnFeedbackSpeak");
       if (speakBtn) {
+        bindStopPropagation(speakBtn);
         speakBtn.addEventListener("click", () => speakEnglish(item.word, 0.92));
       }
 
@@ -1691,9 +1711,11 @@
       }).join("");
 
       tbody.querySelectorAll(".list-speak-btn").forEach(btn => {
+        bindStopPropagation(btn);
         btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.word), 0.92));
       });
       tbody.querySelectorAll(".list-ex-btn").forEach(btn => {
+        bindStopPropagation(btn);
         btn.addEventListener("click", () => speakEnglish(decodeURIComponent(btn.dataset.ex), 0.95));
       });
     }
@@ -1759,13 +1781,17 @@
         }
       });
 
-      document.getElementById("btnSpeakFront").addEventListener("click", (e) => {
+      const speakFrontBtn = document.getElementById("btnSpeakFront");
+      bindStopPropagation(speakFrontBtn);
+      speakFrontBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const item = cardDeck[cardIndex];
         if (item) speakEnglish(item.word, 0.92);
       });
 
-      document.getElementById("btnSpeakExample").addEventListener("click", (e) => {
+      const speakExBtn = document.getElementById("btnSpeakExample");
+      bindStopPropagation(speakExBtn);
+      speakExBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const item = cardDeck[cardIndex];
         if (item) speakEnglish(item.example, 0.95);
